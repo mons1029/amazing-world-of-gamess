@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazing World of Games!</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#fff8fc;
+  color:#554b62;
+}
+header {
+  background:linear-gradient(120deg,#f8cde2,#dcd2fa,#c9e9ed);
+  padding:30px 12px;
+  text-align:center;
+  border-radius:0 0 25px 25px;
+}
+header h1 { font-size:24px; margin:0; }
+header p { margin-bottom:0; }
+.layout {
+  display:flex;
+  gap:12px;
+  padding:14px 9px;
+}
+.sidebar {
+  width:35%;
+  flex-shrink:0;
+}
+.sidebar h3 { font-size:14px; }
+.category {
+  width:100%;
+  border:0;
+  background:#f2e8fa;
+  color:#594c68;
+  padding:13px 5px;
+  margin-bottom:9px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.category.active { background:#e9c8e8; }
+.content { flex:1; min-width:0; }
+.content h2 { font-size:17px; }
+.games {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+.game {
+  background:white;
+  border-radius:14px;
+  padding:8px;
+  text-align:center;
+  box-shadow:0 2px 9px #e9dfea;
+  border:1px solid #f1e7f2;
+}
+.picture {
+  height:75px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:37px;
+  background:linear-gradient(135deg,#fbd8e9,#dedbfa);
+}
+.game p { font-size:11px; font-weight:bold; }
+footer {
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AMAZING WORLD OF GAMES!</h1>
+<p>Oyun dünyasına hoş geldin! 🎮</p>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>📚 KATEGORİLER</h3>
+<div id="categories"></div>
+</aside>
+
+<main class="content">
+<h2 id="heading">🎮 Oyunlar</h2>
+<div class="games" id="games"></div>
+</main>
+</div>
+
+<footer>© Amazing World of Games!</footer>
+
+<script>
+const data = {
+"Kelime Oyunları":[
+["Adam Asmaca","🎯"],
+["Kelime Türetmece","🔤"],
+["Kelime Avı","🔎"],
+["Gizli Kelime","🕵️"],
+["Karışık Harfleri Düzelt","🔡"],
+["Kelime Zinciri","⛓️"],
+["Son Harften Kelime","✏️"],
+["Eksik Harfi Bul","📝"]
+],
+"Bulmaca Oyunları":[
+["Çapraz Bulmaca","🧩"],
+["Sudoku","🔢"],
+["Resimli Bulmaca","🖼️"],
+["Farkı Bul","👀"],
+["Eksik Parçayı Bul","🧩"],
+["Şifreyi Çöz","🔐"],
+["Labirent","🏁"],
+["Mantık Bulmacası","💡"]
+],
+"Tahmin Oyunları":[
+["Kimim Ben?","🤔"],
+["Emojiyle Kelime Tahmini","😀"],
+["4 Görsel 1 Kelime","🖼️"],
+["Sayı Tahmin Et","🔢"],
+["Şarkıyı Tahmin Et","🎵"],
+["Filmi Tahmin Et","🎬"],
+["Gölgeden Nesneyi Bul","👤"],
+["Doğru Tahmini Yap","🎯"]
+],
+"Zeka Oyunları":[
+["Hafıza Testi","🧠"],
+["Kart Eşleştirme","🃏"],
+["XOX","⭕"],
+["Satranç","♟️"],
+["Dama","⚫"],
+["Sayı Sıralama","🔢"]
+],
+"Hafıza Oyunları":[
+["Resimleri Hatırla","🖼️"],
+["Renk Hafızası","🌈"],
+["Kartları Eşleştir","🃏"],
+["Sıralamayı Hatırla","🧠"],
+["Ses Hafızası","🎵"]
+],
+"Matematik Oyunları":[
+["İşlem Yarışı","➕"],
+["Sayı Bulmaca","🔢"],
+["Matematik Testi","📐"],
+["Eksik Sayıyı Bul","❓"]
+],
+"Bilgi Oyunları":[
+["Genel Kültür","🌍"],
+["Doğru Yanlış","✅"],
+["Tarih Testi","📜"],
+["Coğrafya Testi","🗺️"],
+["Bilgi Yarışması","🏆"]
+],
+"Hız Oyunları":[
+["Hızlı Yazma","⌨️"],
+["Refleks Testi","⚡"],
+["Hızlı Cevap","⏱️"],
+["Renk Bulma","🎨"]
+],
+"Karışık Oyunlar":[
+["Rastgele Oyun","🎲"],
+["Günün Oyunu","⭐"],
+["Sürpriz Soru","🎁"],
+["Mini Oyun","🕹️"]
+]
+};
+
+const categories = document.getElementById("categories");
+const games = document.getElementById("games");
+const heading = document.getElementById("heading");
+
+function showCategory(name) {
+  categories.innerHTML = "";
+  Object.keys(data).forEach(category => {
+    const button = document.createElement("button");
+    button.className = "category" + (category === name ? " active" : "");
+    button.textContent = category;
+    button.onclick = () => showCategory(category);
+    categories.appendChild(button);
+  });
+
+  heading.textContent = "🎮 " + name;
+  games.innerHTML = "";
+
+  data[name].forEach(([title,emoji]) => {
+    const card = document.createElement("div");
+    card.className = "game";
+    card.innerHTML = `
+      <div class="picture">${emoji}</div>
+      <p>${title}</p>
+    `;
+    games.appendChild(card);
+  });
+}
+
+showCategory("Kelime Oyunları");
+</script>
+</body>
+</html>
